@@ -1,0 +1,172 @@
+---
+import type { ProjectItem } from "../data/portfolio";
+
+interface Props {
+  project: ProjectItem;
+  compact?: boolean;
+}
+
+const { project, compact = false } = Astro.props;
+const hasMedia = Boolean(project.media);
+---
+
+<article
+  class="project-card card bg-base-200/60 border border-base-300 hover:border-primary/50 hover:shadow-xl transition-all duration-300 overflow-hidden"
+  data-category={project.category}
+>
+  <div class="grid grid-cols-1 lg:grid-cols-12">
+    {/* Media Column (Rendered ONLY when authentic repo media exists) */}
+    {
+      hasMedia && project.media && (
+        <div class="lg:col-span-5 bg-base-300/60 flex items-center justify-center relative overflow-hidden min-h-[15rem]">
+          {project.media.type === "video" && (
+            <video
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+              poster={project.media.poster}
+              aria-label={project.media.alt}
+              class="w-full h-full max-h-[22rem] object-cover"
+            >
+              <source src={project.media.src} type="video/webm" />
+            </video>
+          )}
+
+          {project.media.type === "dual-gif" && (
+            <div class="grid grid-cols-2 gap-1.5 p-2 w-full h-full items-center bg-base-300/80">
+              <div class="relative rounded-lg overflow-hidden bg-base-100 h-full flex flex-col justify-center">
+                <img
+                  src={project.media.src}
+                  alt={project.media.primaryLabel || project.media.alt}
+                  loading="lazy"
+                  class="w-full h-48 md:h-56 object-contain"
+                />
+                {project.media.primaryLabel && (
+                  <span class="absolute bottom-2 left-2 badge badge-xs badge-neutral opacity-90">
+                    {project.media.primaryLabel}
+                  </span>
+                )}
+              </div>
+              <div class="relative rounded-lg overflow-hidden bg-base-100 h-full flex flex-col justify-center">
+                <img
+                  src={project.media.secondarySrc}
+                  alt={project.media.secondaryLabel || project.media.alt}
+                  loading="lazy"
+                  class="w-full h-48 md:h-56 object-contain"
+                />
+                {project.media.secondaryLabel && (
+                  <span class="absolute bottom-2 left-2 badge badge-xs badge-neutral opacity-90">
+                    {project.media.secondaryLabel}
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+
+          {project.media.type === "image" && (
+            <img
+              src={project.media.src}
+              alt={project.media.alt}
+              loading="lazy"
+              class="w-full h-60 lg:h-full max-h-[22rem] object-contain p-3"
+            />
+          )}
+
+          <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+            <span class="badge badge-sm badge-primary font-semibold shadow-sm">
+              {project.category}
+            </span>
+          </div>
+        </div>
+      )
+    }
+
+    {/* Content Column */}
+    <div
+      class:list={[
+        "card-body p-6 flex flex-col justify-between",
+        hasMedia ? "lg:col-span-7" : "lg:col-span-12",
+      ]}
+    >
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs opacity-75 mb-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            {!hasMedia && (
+              <span class="badge badge-xs badge-primary font-semibold py-2">
+                {project.category}
+              </span>
+            )}
+            <span>{project.locationOrContext}</span>
+          </div>
+          <span class="font-semibold">{project.year}</span>
+        </div>
+
+        <h3 class="text-xl md:text-2xl font-bold text-base-content leading-snug">
+          {project.title}
+        </h3>
+        <p class="text-xs md:text-sm text-primary font-medium mt-0.5 mb-3">
+          {project.subtitle}
+        </p>
+
+        <p class="text-sm text-base-content/85 leading-relaxed mb-4">
+          {project.summary}
+        </p>
+
+        {
+          !compact && project.highlights.length > 0 && (
+            <ul class="space-y-1.5 mb-4 text-xs md:text-sm text-base-content/80 list-disc list-inside">
+              {project.highlights.map((item) => (
+                <li class="leading-relaxed">{item}</li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+
+      <div class="pt-3 border-t border-base-300/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-wrap gap-1.5">
+          {project.stack.map((tech) => (
+            <span class="badge badge-sm bg-base-100 border-base-300 text-base-content/80 text-[11px]">
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          {project.links.map((link) => (
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={[
+                "btn btn-sm",
+                link.variant === "primary"
+                  ? "btn-primary"
+                  : link.variant === "ghost"
+                    ? "btn-ghost border border-base-300"
+                    : "btn-outline btn-primary",
+              ]}
+            >
+              {link.label}
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17l9.2-9.2M17 17V7H7" />
+              </svg>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</article>

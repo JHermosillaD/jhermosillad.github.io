@@ -1,19 +1,42 @@
 ---
 const { sideBarActiveItemID } = Astro.props;
-const activeClass = "bg-base-300";
+const activeClass = "bg-base-300 font-semibold text-primary";
 ---
 
-<ul class="menu grow shrink menu-md overflow-y-auto">
-    <li><a class="py-3 text-base" id="about me" href="/">About me</a></li>
-    <li><a class="py-3 text-base" id="cv" href="/cv">Professional Resume</a></li>
-    <li><a class="py-3 text-base" id="research" href="/research">Research Overview</a></li>
-    <li><a class="py-3 text-base" id="events" href="/events">Conference Tracker</a></li>
-    <li><a class="py-3 text-base" id="resources" href="/toolkit">Robotics Toolbox</a></li>
-    <li><a class="py-3 text-base" id="projects" href="/projects">Github Projects</a></li>
-    <li><a class="py-3 text-base" id="blog" href="/blog/">Lecture Notes</a></li>
+<ul class="menu grow shrink menu-sm md:menu-md overflow-y-auto gap-0.5">
+  <li class="menu-title text-[10px] uppercase tracking-widest opacity-60 pt-1 pb-0.5">
+    Portfolio
+  </li>
+  <li>
+    <a class="py-2.5 text-sm" id="about me" href="/">Overview</a>
+  </li>
+  <li>
+    <a class="py-2.5 text-sm" id="projects" href="/projects">Projects</a>
+  </li>
+  <li>
+    <a class="py-2.5 text-sm" id="research" href="/research">Research</a>
+  </li>
+  <li>
+    <a class="py-2.5 text-sm" id="cv" href="/cv">Resume</a>
+  </li>
+
+  <li class="menu-title text-[10px] uppercase tracking-widest opacity-60 pt-4 pb-0.5">
+    Personal
+  </li>
+  <li>
+    <a class="py-2 text-sm opacity-85" id="resources" href="/toolkit">Robotics Toolbox</a>
+  </li>
+  <li>
+    <a class="py-2 text-sm opacity-85" id="blog" href="/blog/">Technical Notes</a>
+  </li>
+  <li>
+    <a class="py-2 text-sm opacity-85" id="events" href="/events">Conference Tracker</a>
+  </li>
 </ul>
 
 <script define:vars={{ sideBarActiveItemID: sideBarActiveItemID, activeClass: activeClass }}>
-const activeItemElem = document.getElementById(sideBarActiveItemID);
-activeItemElem && activeItemElem.classList.add(activeClass);
+  const activeItemElem = document.getElementById(sideBarActiveItemID);
+  if (activeItemElem) {
+    activeClass.split(" ").forEach((cls) => activeItemElem.classList.add(cls));
+  }
 </script>
