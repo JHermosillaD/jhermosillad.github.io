@@ -1,72 +1,133 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import HorizontalCard from "../components/HorizontalCard.astro";
+import ProjectCaseStudyCard from "../components/ProjectCaseStudyCard.astro";
+import { PROJECTS, ARCHIVE_PROJECTS, PROFILE } from "../data/portfolio";
+
+const categories = [
+  "All",
+  "Robotics & Autonomy",
+  "3D Vision & Graphics",
+  "Full-Stack & Developer Tools",
+  "Data Science & Physics",
+];
 ---
 
-<BaseLayout title = "Projects" sideBarActiveItemID="projects">
-  <div class="mb-6 border-b border-base-300 pb-2">
-    <h1 class="text-4xl font-bold text-primary">Projects</h1>
-  </div>
-
-  <div class="text-justify leading-relaxed text-lg text-base-content/90 mb-8">
-    <p>
-      Some of the projects I have worked on and been able to land in public repositories.
+<BaseLayout
+  title="Projects & Case Studies | Jesús Hermosilla"
+  description="Robotics, ROS navigation, C++ 3D computer vision, reinforcement learning, OpenGL shaders, and full-stack AI repositories by Jesús Hermosilla."
+  sideBarActiveItemID="projects"
+>
+  <div class="mb-8 border-b border-base-300 pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div>
+      <h1 class="text-3xl md:text-4xl font-bold text-primary">Projects & Repositories</h1>
+      <p class="text-sm md:text-base text-base-content/75 mt-2 max-w-2xl">
+        Open-source ROS / C++ packages, real-time 3D vision and shader pipelines, simulation environments, and full-stack applications.
       </p>
+    </div>
+    <a
+      href={PROFILE.socials.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-sm btn-outline gap-2 w-fit"
+    >
+      View GitHub Profile →
+    </a>
   </div>
 
-  <HorizontalCard
-    title="Autoencoders"
-    img="https://github.com/JHermosillaD/jhermosillad.github.io/blob/main/public/structure.png?raw=true"
-    desc="An autoencoders exploration, covering hyperparameter tuning, deep, sparse, and denoising architectures, and their use in anomaly detection."
-    url="https://nbviewer.org/github/JHermosillaD/Autoencoders/blob/main/Autoencoder.ipynb#"
-    badge="Machine Learning"
-  />
+  {/* Category Filter Bar */}
+  <div class="flex flex-wrap gap-2 mb-8" id="project-filters" role="tablist" aria-label="Filter projects by domain">
+    {categories.map((cat, idx) => (
+      <button
+        type="button"
+        data-filter={cat}
+        class:list={[
+          "filter-btn btn btn-sm",
+          idx === 0 ? "btn-primary" : "btn-ghost border border-base-300",
+        ]}
+      >
+        {cat}
+      </button>
+    ))}
+  </div>
 
-  <HorizontalCard
-    title="Forecasting"
-    img="https://github.com/JHermosillaD/jhermosillad.github.io/blob/main/public/data_mexico.png?raw=true"
-    desc="A Mexican PIB forecasting exploration, comparing Long Short-Term Memory (LSTM) and Gated Recurrent Unit (GRU) architectures to model the Mexican Financial and Insurance Services sector."
-    url="https://nbviewer.org/github/JHermosillaD/Mexican_forecasting/blob/main/analysis.ipynb#"
-    badge="Machine Learning"
-  />
-  
-  <HorizontalCard
-    title="ROS pose estimate"
-    img="https://github.com/JHermosillaD/pose_estimate_demo/blob/main/demo-min.png?raw=true"
-    desc="A ROS package for the detection and estimation of a person's position."
-    url="https://github.com/JHermosillaD/pose_estimate_demo"
-    badge="Robotics"
-  />
+  {/* Main Engineering Repositories (Strict 1-to-1 Repo Mapping) */}
+  <div class="space-y-6" id="projects-grid">
+    {PROJECTS.map((project) => (
+      <ProjectCaseStudyCard project={project} />
+    ))}
+  </div>
 
-  <HorizontalCard
-    title="ROS HRI simulator"
-    img="https://github.com/JHermosillaD/hri_tiago_simulator/blob/main/demo-min.png?raw=true"
-    desc="Simulator of simple interactions using tiago and moving actors."
-    url="https://github.com/JHermosillaD/hri_tiago_simulator"
-    badge="Robotics"
-  />
+  {/* Foundational ML, Biophysics & Utility Packages */}
+  <section class="mt-16 pt-10 border-t border-base-300">
+    <div class="mb-6">
+      <h2 class="text-2xl font-bold text-base-content">ML Notebooks, Biophysics & Additional Packages</h2>
+      <p class="text-sm text-base-content/70 mt-1">
+        Deep sequence modeling, representation learning, computational physics, and auxiliary ROS / Docker tools.
+      </p>
+    </div>
 
-  <HorizontalCard
-    title="ID3 implementation"
-    img="https://github.com/JHermosillaD/ID3/blob/main/data/output/menu.png?raw=true"
-    desc="An implementation of the classic ID3 algorithm and a proposed improvement."
-    url="https://github.com/JHermosillaD/ID3"
-    badge="Artificial Intelligence"
-  />
-
-  <HorizontalCard
-    title="Microalgae"
-    img="https://github.com/JHermosillaD/Microalgae/blob/master/v-h-algas/Diffusion%20equation/image/v-h-agglgas-1.jpg?raw=true"
-    desc="Study of the movement of the microalga Chlorococum sp."
-    url="https://github.com/JHermosillaD/Microalgae"
-    badge="Data Science"
-  />
-
-  <HorizontalCard
-    title="Reinforcement learning"
-    img="https://raw.githubusercontent.com/JHermosillaD/Reinforcement_learning/main/environment_simulator_V1/imgs/reward.png"
-    desc="Reinforcement learning class notebooks at HAW Hamburgo university."
-    url="https://github.com/JHermosillaD/Reinforcement_learning"
-    badge="Machine Learning"
-  />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {ARCHIVE_PROJECTS.map((item) => (
+        <a
+          href={item.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="card bg-base-200/50 border border-base-300 hover:border-primary/50 hover:shadow-md transition-all overflow-hidden flex flex-col sm:flex-row"
+        >
+          {item.img && (
+            <div class="sm:w-36 bg-base-300/60 shrink-0 flex items-center justify-center p-2">
+              <img
+                src={item.img}
+                alt={item.title}
+                loading="lazy"
+                class="h-28 sm:h-24 w-full object-contain rounded"
+              />
+            </div>
+          )}
+          <div class="p-4 flex-1 flex flex-col justify-center">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-bold text-sm md:text-base text-base-content leading-snug">{item.title}</h3>
+              <span class="text-primary shrink-0">↗</span>
+            </div>
+            <div class="text-[11px] text-primary font-medium mt-1">{item.stack}</div>
+            <p class="text-xs text-base-content/75 mt-1.5 leading-relaxed">{item.desc}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  function initProjectFilters() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+    const cards = document.querySelectorAll<HTMLElement>("#projects-grid .project-card");
+
+    if (!buttons.length || !cards.length) return;
+
+    buttons.forEach((btn) => {
+      btn.onclick = () => {
+        const selected = btn.getAttribute("data-filter") || "All";
+
+        buttons.forEach((b) => {
+          b.classList.remove("btn-primary");
+          b.classList.add("btn-ghost", "border", "border-base-300");
+        });
+        btn.classList.add("btn-primary");
+        btn.classList.remove("btn-ghost", "border", "border-base-300");
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute("data-category");
+          if (selected === "All" || cat === selected) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+      };
+    });
+  }
+
+  initProjectFilters();
+  document.addEventListener("astro:after-swap", initProjectFilters);
+</script>

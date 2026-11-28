@@ -20,19 +20,33 @@ const {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <BaseHead title={title} description={description} image={image} ogType={ogType} />
     {TRANSITION_API && <ViewTransitions />}
     
     <script is:inline>
-      function setMode() {
-        const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
+      function setDarkMode() {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.removeItem('theme');
       }
 
-      setMode();
-      document.addEventListener('astro:after-swap', setMode);
+      function ensureAutoplayVideos() {
+        document.querySelectorAll('video[autoplay]').forEach((v) => {
+          v.muted = true;
+          v.defaultMuted = true;
+          const p = v.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        });
+      }
+
+      setDarkMode();
+      document.addEventListener('DOMContentLoaded', ensureAutoplayVideos);
+      document.addEventListener('astro:after-swap', () => {
+        setDarkMode();
+        ensureAutoplayVideos();
+      });
+      document.addEventListener('astro:page-load', ensureAutoplayVideos);
     </script>
   </head>
   <body>

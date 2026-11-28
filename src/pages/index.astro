@@ -1,59 +1,262 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
+import ProjectCaseStudyCard from "../components/ProjectCaseStudyCard.astro";
+import { PROFILE, FEATURED_PROJECTS, HARDWARE_PLATFORMS } from "../data/portfolio";
+
+const featuredProjects = FEATURED_PROJECTS;
 ---
 
 <BaseLayout sideBarActiveItemID="about me">
-  <div class="w-fit mx-auto mt-12 mb-10">
-    <div
-      class="avatar transition-all duration-500 ease-in-out hover:scale-105 block m-auto"
-    >
-      <div
-        class="w-64 md:w-80 lg:w-[28rem] aspect-square rounded-full border-4 border-primary/10 shadow-2xl overflow-hidden"
-      >
-        <Image
-          class="w-full h-full object-cover"
-          format="png"
-          width={500}
-          height={500}
-          src="/profile/me.png"
-          alt="Jesús Eduardo Hermosilla Díaz"
-        />
-      </div>
-    </div>
-  </div>
+  {/* HERO SECTION */}
+  <section class="pt-4 pb-10 border-b border-base-300/70">
+    <div class="flex flex-col-reverse lg:flex-row items-center gap-8 lg:gap-12">
+      <div class="flex-1 text-left">
+        <p class="text-xs uppercase tracking-widest text-primary font-semibold mb-2">
+          {PROFILE.role}
+        </p>
 
-  <section class="pb-16 mt-8">
-    <div class="max-w-4xl mx-auto text-center px-4">
-      <h1
-        class="text-3xl md:text-4xl font-light leading-relaxed text-base-content"
-      >
-        ¡Hola! 👋 I'm <span class="font-bold text-primary"
-          >Jesús Eduardo Hermosilla Díaz</span
-        >
-      </h1>
-      <p
-        class="text-xl md:text-2xl mt-6 leading-relaxed text-base-content/80 font-serif italic"
-      >
-        A physicist pursuing a Ph.D. in Artificial Intelligence in Mexico. Here
-        I document my academic journey.
-      </p>
-    </div>
-  </section>
+        <h1 class="text-3xl md:text-5xl font-bold tracking-tight text-base-content leading-tight">
+          {PROFILE.shortName}
+        </h1>
 
-  <section class="max-w-2xl mx-auto mb-12 px-6">
-    <div class="chat chat-start">
-      <div class="chat-image avatar">
-        <div
-          class="w-12 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2"
-        >
-          <img alt="Me" src="/profile/me.png" />
+        <p class="text-base md:text-lg text-base-content/90 mt-4 leading-relaxed">
+          {PROFILE.tagline}
+        </p>
+        <p class="text-sm md:text-base text-base-content/75 mt-3 leading-relaxed">
+          {PROFILE.heroBio}
+        </p>
+
+        {/* Core Tech Stack */}
+        <div class="flex flex-wrap gap-1.5 mt-5">
+          {PROFILE.coreStack.map((skill) => (
+            <span class="px-2.5 py-0.5 text-xs rounded bg-base-200/80 border border-base-300/80 text-base-content/85">
+              {skill}
+            </span>
+          ))}
+        </div>
+
+        {/* Primary CTAs */}
+        <div class="flex flex-wrap items-center gap-3 mt-7">
+          <a href="/projects" class="btn btn-primary btn-sm md:btn-md gap-2">
+            Explore Case Studies
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a
+            href={PROFILE.cvUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline btn-primary btn-sm md:btn-md gap-2"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download CV
+          </a>
+          <a
+            href={PROFILE.socials.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-ghost border border-base-300 btn-sm md:btn-md"
+          >
+            GitHub
+          </a>
+          <a
+            href={PROFILE.socials.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-ghost border border-base-300 btn-sm md:btn-md"
+          >
+            LinkedIn
+          </a>
         </div>
       </div>
-      <div class="chat-bubble bg-primary text-primary-content shadow-lg">
-        Check out my latest projects!
+
+      {/* Portrait */}
+      <div class="shrink-0">
+        <div class="w-44 sm:w-52 lg:w-64 aspect-square rounded-2xl border border-base-300 shadow-lg overflow-hidden bg-base-200">
+          <Image
+            class="w-full h-full object-cover"
+            format="png"
+            width={450}
+            height={450}
+            src="/profile/me_red.jpg"
+            alt={PROFILE.name}
+          />
+        </div>
+      </div>
+    </div>
+
+    {/* Track Record Checklist */}
+    <ul class="mt-8 pt-5 border-t border-base-300/60 flex flex-col sm:flex-row flex-wrap gap-y-2.5 gap-x-8 text-xs md:text-sm text-base-content/80">
+      {PROFILE.highlights.map((item) => (
+        <li class="inline-flex items-center gap-2">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="text-primary shrink-0"
+          >
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {/* PILLARS */}
+  <section class="py-12 border-b border-base-300/70">
+    <div class="mb-6">
+      <h2 class="text-2xl md:text-3xl font-bold text-base-content">What I Build</h2>
+      <p class="text-sm text-base-content/70 mt-1">
+        End-to-end robotics and applied AI software, from mathematical formulation to real-time execution.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="card bg-base-200/60 border border-base-300 p-5">
+        <div class="text-primary mb-3">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        </div>
+        <h3 class="font-bold text-lg mb-2">Autonomous Navigation & HRI</h3>
+        <p class="text-xs md:text-sm text-base-content/80 leading-relaxed">
+          Socially compliant motion planning, Behavior Trees, and local trajectory optimization in ROS 1 / ROS 2.
+        </p>
+      </div>
+
+      <div class="card bg-base-200/60 border border-base-300 p-5">
+        <div class="text-primary mb-3">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3 class="font-bold text-lg mb-2">Real-Time 3D Perception</h3>
+        <p class="text-xs md:text-sm text-base-content/80 leading-relaxed">
+          Low-latency computer vision, monocular 3D point clouds, RGB-D + LiDAR sensor fusion, and gaze/pose tracking.
+        </p>
+      </div>
+
+      <div class="card bg-base-200/60 border border-base-300 p-5">
+        <div class="text-primary mb-3">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3 class="font-bold text-lg mb-2">Learned Control & Full-Stack AI</h3>
+        <p class="text-xs md:text-sm text-base-content/80 leading-relaxed">
+          Closed-loop Reinforcement Learning on physical manipulators, plus production B2B ML systems and geospatial web platforms.
+        </p>
       </div>
     </div>
   </section>
 
+  {/* FEATURED CASE STUDIES */}
+  <section class="py-12 border-b border-base-300/70">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-base-content">Featured Systems</h2>
+      </div>
+      <a href="/projects" class="btn btn-sm btn-outline btn-primary w-fit">
+        View All Projects →
+      </a>
+    </div>
+
+    <div class="space-y-6">
+      {featuredProjects.map((project) => (
+        <ProjectCaseStudyCard project={project} />
+      ))}
+    </div>
+  </section>
+
+  {/* PHYSICAL ROBOTICS HARDWARE STRIP */}
+  <section class="py-12 border-b border-base-300/70">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-base-content">Hands-On Hardware</h2>
+        <p class="text-sm text-base-content/70 mt-1">
+          Validated beyond simulation across arms, autonomous vehicles, and social service robots.
+        </p>
+      </div>
+      <a href="/cv#hardware" class="btn btn-xs btn-ghost border border-base-300 w-fit">
+        Lab Photos & Resume →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+      {HARDWARE_PLATFORMS.map((hw) => (
+        <div class="card bg-base-200/60 border border-base-300 p-3 flex flex-col items-center text-center hover:border-primary/50 transition-colors">
+          <img
+            src={hw.img}
+            alt={hw.label}
+            loading="lazy"
+            class="h-24 w-full object-contain mb-2"
+          />
+          <h3 class="text-xs font-bold leading-tight">{hw.label}</h3>
+          <p class="text-[10px] text-base-content/65 mt-1 leading-snug">{hw.role}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {/* RECOGNITION & CONTACT CTA */}
+  <section class="py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-7 card bg-base-200/70 border border-base-300 p-6 flex flex-col justify-between">
+        <div>
+          <span class="block text-xs uppercase tracking-widest text-primary font-bold mb-3">Distinctions</span>
+          <div class="space-y-3 text-sm">
+            <div class="p-3 rounded-lg bg-base-100 border border-base-300">
+              <div class="font-bold text-base-content">🥈 2nd Place — José Negrete National Award (2024)</div>
+              <div class="text-xs text-base-content/75 mt-0.5">
+                Mexican Society for Artificial Intelligence (SMIA) — Awarded to Mexico's second-best Master's thesis in AI.
+              </div>
+            </div>
+            <div class="p-3 rounded-lg bg-base-100 border border-base-300">
+              <div class="font-bold text-base-content">🏆 Best Paper Award — Computing Track (IEEE ROPEC 2022)</div>
+              <div class="text-xs text-base-content/75 mt-0.5">
+                Recognized for proxemic potential field modeling of autonomous vehicle interactions with pedestrians and cyclists.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-4">
+          <a href="/research" class="link link-primary text-xs font-semibold">
+            Explore all publications →
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 card bg-primary text-primary-content p-6 flex flex-col justify-between shadow-lg">
+        <div>
+          <span class="badge badge-sm bg-primary-content/20 text-primary-content border-none mb-2">
+            Let's Build Together
+          </span>
+          <h2 class="text-2xl font-bold leading-snug">
+            Hiring?
+          </h2>
+          <p class="text-sm opacity-90 mt-3 leading-relaxed">
+            I am ready to contribute from day one and available to explore roles (remote, hybrid, or relocation).
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-2.5 mt-6">
+          <a
+            href={`mailto:${PROFILE.email}`}
+            class="btn bg-white text-primary hover:bg-white/90 border-none btn-sm w-full font-bold"
+          >
+            Email {PROFILE.email}
+          </a>
+          <a
+            href={PROFILE.socials.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline border-white/50 text-white hover:bg-white/15 btn-sm w-full"
+          >
+            Connect on LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
