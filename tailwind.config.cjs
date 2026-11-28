@@ -14,18 +14,14 @@ export default {
     },
     plugins: [typography, daisyui],
     daisyui: {
+        darkTheme: "dark",
         themes: [
           {
-          light: {
+            dark: {
+              ...themes["business"],
               primary: "#005baa",
+              "primary-content": "#ffffff", 
             },
-          },
-          {
-          dark: {
-            ...themes["business"],
-            primary: "#005baa",
-            "primary-content": "#ffffff", 
-          },
           },
         ],
     }
