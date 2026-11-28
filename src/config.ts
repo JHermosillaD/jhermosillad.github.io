@@ -1,7 +1,6 @@
-// Place any global data in this file.
-// You can import this data from anywhere in your site by using the `import` keyword.
-
-export const SITE_TITLE = 'Jesus Hermosilla';
-export const SITE_DESCRIPTION = 'Jesus Hermosilla portfolio.';
-export const GENERATE_SLUG_FROM_TITLE = true
-export const TRANSITION_API = true
+// Global site configuration
+export const SITE_TITLE = "Jesús Hermosilla | Robotics & Applied AI Developer";
+export const SITE_DESCRIPTION =
+  "Portfolio of Jesús Eduardo Hermosilla Díaz — Robotics, 3D Perception, Autonomous Navigation (ROS 2, Nav2, C++, Python) & Applied AI.";
+export const GENERATE_SLUG_FROM_TITLE = true;
+export const TRANSITION_API = true;
