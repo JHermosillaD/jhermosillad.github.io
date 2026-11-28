@@ -2,7 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
 import ProjectCaseStudyCard from "../components/ProjectCaseStudyCard.astro";
-import { PROFILE, FEATURED_PROJECTS, HARDWARE_PLATFORMS } from "../data/portfolio";
+import RoboticsGallery from "../components/RoboticsGallery.astro";
+import { PROFILE, FEATURED_PROJECTS } from "../data/portfolio";
 
 const featuredProjects = FEATURED_PROJECTS;
 ---
@@ -169,34 +170,9 @@ const featuredProjects = FEATURED_PROJECTS;
     </div>
   </section>
 
-  {/* PHYSICAL ROBOTICS HARDWARE STRIP */}
+  {/* UNIFIED HARDWARE & FIELD GALLERY */}
   <section class="py-12 border-b border-base-300/70">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-      <div>
-        <h2 class="text-2xl md:text-3xl font-bold text-base-content">Hands-On Hardware</h2>
-        <p class="text-sm text-base-content/70 mt-1">
-          Validated beyond simulation across arms, autonomous vehicles, and social service robots.
-        </p>
-      </div>
-      <a href="/cv#hardware" class="btn btn-xs btn-ghost border border-base-300 w-fit">
-        Lab Photos & Resume →
-      </a>
-    </div>
-
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-      {HARDWARE_PLATFORMS.map((hw) => (
-        <div class="card bg-base-200/60 border border-base-300 p-3 flex flex-col items-center text-center hover:border-primary/50 transition-colors">
-          <img
-            src={hw.img}
-            alt={hw.label}
-            loading="lazy"
-            class="h-24 w-full object-contain mb-2"
-          />
-          <h3 class="text-xs font-bold leading-tight">{hw.label}</h3>
-          <p class="text-[10px] text-base-content/65 mt-1 leading-snug">{hw.role}</p>
-        </div>
-      ))}
-    </div>
+    <RoboticsGallery id="hardware-overview" />
   </section>
 
   {/* RECOGNITION & CONTACT CTA */}
@@ -207,13 +183,13 @@ const featuredProjects = FEATURED_PROJECTS;
           <span class="block text-xs uppercase tracking-widest text-primary font-bold mb-3">Distinctions</span>
           <div class="space-y-3 text-sm">
             <div class="p-3 rounded-lg bg-base-100 border border-base-300">
-              <div class="font-bold text-base-content">🥈 2nd Place — José Negrete National Award (2024)</div>
+              <div class="font-bold text-base-content">2nd Place — José Negrete National Award (2024)</div>
               <div class="text-xs text-base-content/75 mt-0.5">
                 Mexican Society for Artificial Intelligence (SMIA) — Awarded to Mexico's second-best Master's thesis in AI.
               </div>
             </div>
             <div class="p-3 rounded-lg bg-base-100 border border-base-300">
-              <div class="font-bold text-base-content">🏆 Best Paper Award — Computing Track (IEEE ROPEC 2022)</div>
+              <div class="font-bold text-base-content">Best Paper Award — Computing Track (IEEE ROPEC 2022)</div>
               <div class="text-xs text-base-content/75 mt-0.5">
                 Recognized for proxemic potential field modeling of autonomous vehicle interactions with pedestrians and cyclists.
               </div>

@@ -186,7 +186,7 @@ const RAW_PROJECTS: ProjectItem[] = [
   {
     id: "proxemic-street-simulator",
     title: "Proxemic Street Simulator of Autonomous Vehicles",
-    subtitle: "3D C/C++ & OpenGL Multi-Agent Intersection Simulator (IEEE ROPEC Best Paper)",
+    subtitle: "3D C/C++ & OpenGL Multi-Agent Intersection Simulator",
     category: "Robotics & Autonomy",
     featured: true,
     year: "2022",
@@ -776,16 +776,42 @@ export const PUBLICATIONS: PublicationItem[] = [
     venue: "IEEE International Autumn Meeting on Power, Electronics and Computing (ROPEC)",
     year: "2022",
     type: "Conference",
-    badge: "🏆 Best Paper Award",
+    badge: "Best Paper Award",
     url: "https://scholar.google.com.mx/citations?user=hAmaFsMAAAAJ&hl=en",
   },
 ];
 
-export const HARDWARE_PLATFORMS = [
-  { id: "husky", label: "Clearpath Husky + UR5", role: "RL Mobile Manipulation (HAW Hamburg)", img: "/robots/husky.png" },
-  { id: "car", label: "Autonomous Vehicle", role: "Proxemic Pedestrian Interaction", img: "/robots/car.png" },
-  { id: "uverto", label: "UVerto Service Robot", role: "Social Navigation & HRI", img: "/robots/uverto.png" },
-  { id: "omnibot", label: "Omnidirectional Base", role: "ROS 2 / Nav2 Motion Control", img: "/robots/omnibot.png" },
-  { id: "mitsubishi", label: "Mitsubishi Industrial Arm", role: "Kinematics & Trajectory Control", img: "/robots/mitsubishi.png" },
-  { id: "nao", label: "SoftBank NAO Humanoid", role: "Embodied Social HRI", img: "/robots/nao.png" },
+export interface GallerySlide {
+  kind: "Robot Platform" | "Lab & Field";
+  title: string;
+  img: string;
+}
+
+export const ROBOTICS_GALLERY: GallerySlide[] = [
+  // Robot Platforms (/robots/*)
+  { kind: "Robot Platform", title: "Clearpath Husky + UR5", img: "/robots/husky.png" },
+  { kind: "Robot Platform", title: "Guida Service Robot", img: "/robots/guida.jpg" },
+  { kind: "Robot Platform", title: "UVerto Service Robot", img: "/robots/uverto.png" },
+  { kind: "Robot Platform", title: "Omnidirectional Base", img: "/robots/omnibot.png" },
+  { kind: "Robot Platform", title: "Mitsubishi Industrial Arm", img: "/robots/mitsubishi.png" },
+  { kind: "Robot Platform", title: "SoftBank NAO Humanoid", img: "/robots/nao.png" },
+
+  // Lab & Field (/working/*)
+  { kind: "Lab & Field", title: "HAW Hamburg Lab", img: "/working/me_and_husky.jpg" },
+  { kind: "Lab & Field", title: "University of Coimbra", img: "/working/img2.png" },
+  { kind: "Lab & Field", title: "Corridor Navigation Trial", img: "/working/img4.png" },
+  { kind: "Lab & Field", title: "RoboCup@Home Diagnostics", img: "/working/me_and_team_at_tournament1.jpg" },
+  { kind: "Lab & Field", title: "RoboCup Mexican Open", img: "/working/me_and_team_at_tournament2.jpg" },
+  { kind: "Lab & Field", title: "ICINCO Poster Session", img: "/working/me_and_poster1.jpg" },
+  { kind: "Lab & Field", title: "ICINCO Poster Presentation", img: "/working/me_and_poster2.jpg" },
+  { kind: "Lab & Field", title: "Tabletop Interaction Setup", img: "/working/img3.png" },
+  { kind: "Lab & Field", title: "HRI Lab Testing", img: "/working/me_robot_and_friend.jpg" },
+  { kind: "Lab & Field", title: "IIIA-UV Robotics Team", img: "/working/me_and_team.jpg" },
+  { kind: "Lab & Field", title: "IEEE Chapter Fest Talk", img: "/working/img8.png" },
+  { kind: "Lab & Field", title: "Thesis Presentation", img: "/working/img7.png" },
+  { kind: "Lab & Field", title: "Robotics Seminar", img: "/working/img6.png" },
+  { kind: "Lab & Field", title: "Media Outreach", img: "/working/img1.png" },
+  { kind: "Lab & Field", title: "Lab Demonstration", img: "/working/me_and_visitors1.jpg" },
+  { kind: "Lab & Field", title: "Hardware Walkthrough", img: "/working/me_and_visitors2.jpg" },
+  { kind: "Lab & Field", title: "Robotics Community", img: "/working/me_and_robotic%20community.jpg" },
 ];

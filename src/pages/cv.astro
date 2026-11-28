@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import TimeLineElement from "../components/cv/TimeLine.astro";
-import { PROFILE, HARDWARE_PLATFORMS } from "../data/portfolio";
+import RoboticsGallery from "../components/RoboticsGallery.astro";
+import { PROFILE } from "../data/portfolio";
 ---
 
 <BaseLayout
@@ -208,9 +209,9 @@ import { PROFILE, HARDWARE_PLATFORMS } from "../data/portfolio";
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
       <div class="card bg-base-200 border border-base-300">
         <div class="card-body p-5">
-          <h3 class="font-bold text-base mb-1">🥈 José Negrete Award — 2nd Place (2024)</h3>
+          <h3 class="font-bold text-base mb-1">José Negrete Award — 2nd Place (2024)</h3>
           <p class="text-xs opacity-75 mb-3">
-            Mexican Society for Artificial Intelligence (SMIA) — Second-best Master's thesis in AI nationwide.
+            Mexican Society for Artificial Intelligence (SMIA). Second-best Master's thesis in AI nationwide.
           </p>
           <a href="https://drive.google.com/file/d/10s5uSr_hzVy4ZqKRujAwiEsTWRQ3XLS4/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-outline btn-primary w-fit">
             View Certificate
@@ -220,7 +221,7 @@ import { PROFILE, HARDWARE_PLATFORMS } from "../data/portfolio";
 
       <div class="card bg-base-200 border border-base-300">
         <div class="card-body p-5">
-          <h3 class="font-bold text-base mb-1">🏆 Best Paper Award — Computing Track (IEEE ROPEC 2022)</h3>
+          <h3 class="font-bold text-base mb-1">Best Paper Award — Computing Track (IEEE ROPEC 2022)</h3>
           <p class="text-xs opacity-75 mb-3">
             For <em>"A proxemic potential field approach for modeling interactions between autonomous vehicles with pedestrians and cyclists"</em>.
           </p>
@@ -247,104 +248,8 @@ import { PROFILE, HARDWARE_PLATFORMS } from "../data/portfolio";
     </div>
   </section>
 
-  {/* HARDWARE PLATFORMS CAROUSEL */}
-  <section id="hardware" class="mb-12 pt-4">
-    <div class="mb-6 text-center">
-      <h2 class="text-2xl md:text-3xl font-bold text-primary mb-1">Robotics Hardware Experience</h2>
-      <p class="text-xs md:text-sm text-base-content/70">Physical platforms integrated and tested across research deployments</p>
-    </div>
-
-    <div id="robot-carousel-container" class="group relative max-w-2xl mx-auto">
-      <div id="robot-inner-carousel" class="carousel w-full rounded-2xl shadow-xl bg-base-300 border border-base-300">
-        {HARDWARE_PLATFORMS.map((hw, i) => (
-          <div id={`robot-slide-${i + 1}`} class="carousel-item relative w-full flex justify-center bg-base-100">
-            <img
-              src={hw.img}
-              class="w-full h-80 object-contain p-8"
-              alt={hw.label}
-              loading="lazy"
-            />
-            <div class="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <a href={`#robot-slide-${i === 0 ? HARDWARE_PLATFORMS.length : i}`} class="btn btn-circle btn-sm btn-neutral bg-opacity-60 border-none text-white">❮</a>
-              <a href={`#robot-slide-${i === HARDWARE_PLATFORMS.length - 1 ? 1 : i + 2}`} class="btn btn-circle btn-sm btn-neutral bg-opacity-60 border-none text-white">❯</a>
-            </div>
-            <div class="absolute bottom-4 bg-base-300/90 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs font-bold tracking-wide shadow-sm">
-              {hw.label} · <span class="font-normal opacity-80">{hw.role}</span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <div class="divider my-12 opacity-30"></div>
-
-  {/* BEHIND THE SCENES LAB GALLERY */}
-  <section class="mb-16 px-2">
-    <div class="text-center mb-6">
-      <h2 class="text-2xl md:text-3xl font-bold">In the Lab & Field</h2>
-      <p class="text-xs md:text-sm text-base-content/70 mt-1">Sensor integration, physical robot testing, and international research stays</p>
-    </div>
-
-    <div id="work-carousel-container" class="group relative max-w-4xl mx-auto">
-      <div id="work-inner-carousel" class="carousel w-full rounded-2xl shadow-xl bg-base-300 border border-base-300">
-        {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-          <div id={`work-slide-${i}`} class="carousel-item relative w-full flex justify-center items-center bg-base-100">
-            <img
-              src={`/working/img${i}.png`}
-              class="h-[26rem] w-full object-contain p-2"
-              alt={`Robotics lab deployment ${i}`}
-              loading="lazy"
-            />
-            <div class="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <a href={`#work-slide-${i === 1 ? 8 : i - 1}`} class="btn btn-circle btn-neutral bg-opacity-60 border-none text-white">❮</a>
-              <a href={`#work-slide-${i === 8 ? 1 : i + 1}`} class="btn btn-circle btn-neutral bg-opacity-60 border-none text-white">❯</a>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  {/* UNIFIED HARDWARE & FIELD GALLERY */}
+  <div class="mb-16 pt-4 border-t border-base-300/60">
+    <RoboticsGallery id="hardware" />
+  </div>
 </BaseLayout>
-
-<script>
-  function setupCarousel(wrapperId: string, scrollerId: string, slidePrefix: string, totalSlides: number, intervalTime: number) {
-    const wrapper = document.getElementById(wrapperId);
-    const carousel = document.getElementById(scrollerId);
-
-    if (!wrapper || !carousel) return;
-
-    let currentSlide = 1;
-    let intervalId: ReturnType<typeof setInterval> | undefined;
-
-    const startAutoScroll = () => {
-      stopAutoScroll();
-      intervalId = setInterval(() => {
-        currentSlide = currentSlide >= totalSlides ? 1 : currentSlide + 1;
-        const target = document.getElementById(`${slidePrefix}${currentSlide}`);
-        if (target) {
-          carousel.scrollTo({
-            left: target.offsetLeft,
-            behavior: "smooth",
-          });
-        }
-      }, intervalTime);
-    };
-
-    const stopAutoScroll = () => {
-      if (intervalId) clearInterval(intervalId);
-    };
-
-    startAutoScroll();
-    wrapper.addEventListener("mouseenter", stopAutoScroll);
-    wrapper.addEventListener("mouseleave", startAutoScroll);
-  }
-
-  function initAllCarousels() {
-    setupCarousel("robot-carousel-container", "robot-inner-carousel", "robot-slide-", 6, 3500);
-    setupCarousel("work-carousel-container", "work-inner-carousel", "work-slide-", 8, 4000);
-  }
-
-  initAllCarousels();
-  document.addEventListener("astro:after-swap", initAllCarousels);
-</script>
